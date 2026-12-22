@@ -3,6 +3,7 @@
 A published agent network for a design studio, built to the **Minimum Viable Specification for a Worldwide Agentic Web** (MVP Profile 0.3, Cognizant AI Lab, 18 November 2026).
 
 Live: https://abdlbastbb.github.io/agentic-studio/
+Demo (76 s, recorded against a real model through the BYOK panel): https://abdlbastbb.github.io/agentic-studio/agentic-studio-demo.mp4
 Portfolio: https://abdelbast-design.pages.dev/work/
 
 ## What this is
