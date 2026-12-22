@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio agent — an agent site for Abdelbast Bouargoub</title>
+<meta name="description" content="A published agent network for a design studio: a data-only network definition, a browser runtime, and visitor-supplied inference.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <span>STUDIO AGENT</span>
+    </div>
+    <nav class="links">
+      <a href="agent-manifest.json">agent-manifest.json</a>
+      <a href="studio.network.json">studio.network.json</a>
+      <a href="https://abdelbast-design.pages.dev/work/">the work</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Ask the studio.</h1>
+    <p class="lede">This page publishes a two-agent network as plain data and runs it in your browser. The graph is <a href="studio.network.json">public JSON</a>. There is no server runtime and no publisher key: you point it at a model, and your key goes to that model and nowhere else.</p>
+  </section>
+
+  <div class="grid">
+    <section class="panel chat-panel" aria-label="Conversation">
+      <div class="panel-head">
+        <h2>Conversation</h2>
+        <div class="chips" id="net-chips"></div>
+      </div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <form id="chat-form" class="composer">
+        <label class="sr-only" for="chat-input">Message</label>
+        <textarea id="chat-input" rows="2" placeholder="What does a full identity cost? Can you draft a brief for a mattress shop?"></textarea>
+        <button type="submit" id="send">Send</button>
+      </form>
+      <p class="hint" id="router-hint"></p>
+    </section>
+
+    <aside class="panel side">
+      <div class="block">
+        <h2>Inference</h2>
+        <p class="small">Bring your own key. It is kept in this browser and sent only to the router you name.</p>
+        <label>Router base URL
+          <input id="base-url" type="url" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Model
+          <input id="model" type="text" autocomplete="off" spellcheck="false">
+        </label>
+        <label>API key
+          <input id="api-key" type="password" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="row">
+          <button id="save-router" class="primary">Save</button>
+          <button id="clear-router" class="ghost">Forget key</button>
+        </div>
+        <p class="small" id="router-state"></p>
+      </div>
+
+      <div class="block">
+        <h2>Peer networks</h2>
+        <p class="small">A peer URL ends in its published network name. Its agents run here, with your router.</p>
+        <label class="sr-only" for="peer-url">Peer network URL</label>
+        <input id="peer-url" type="url" placeholder="https://example.com/agents/transit" spellcheck="false">
+        <div class="row">
+          <button id="load-peer" class="primary">Load peer</button>
+        </div>
+        <p class="small" id="peer-state"></p>
+      </div>
+
+      <div class="block">
+        <h2>This site's actions</h2>
+        <ul id="actions-list" class="actions"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <section class="panel trace-panel">
+    <div class="panel-head">
+      <h2>Execution trace</h2>
+      <div class="row">
+        <span class="small" id="trace-stats"></span>
+        <button id="clear-trace" class="ghost small-btn">Clear</button>
+      </div>
+    </div>
+    <ol id="trace" class="trace"></ol>
+  </section>
+</main>
+
+<div id="consent" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+    <h2 id="consent-title">Approve this action?</h2>
+    <p id="consent-purpose"></p>
+    <dl class="consent-facts">
+      <dt>Destination</dt><dd id="consent-origin"></dd>
+      <dt>Arguments</dt><dd><pre id="consent-args"></pre></dd>
+    </dl>
+    <div class="row end">
+      <button id="consent-deny" class="ghost">Decline</button>
+      <button id="consent-allow" class="primary">Approve</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

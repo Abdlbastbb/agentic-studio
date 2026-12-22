@@ -1,0 +1,64 @@
+{
+  "version": "0.3",
+  "site": {
+    "name": "Abdelbast Bouargoub — Design Studio",
+    "origin": "https://abdlbastbb.github.io/agentic-studio/",
+    "license": "MIT",
+    "contact": "https://abdelbast-design.pages.dev/work/"
+  },
+  "networks": [
+    {
+      "name": "studio",
+      "front_agent": "studio",
+      "description": "A studio agent over Abdelbast Bouargoub's identity and print design work. Answers questions about the work, the services, the rates and the process, and drafts a project brief the visitor can send.",
+      "hocon": "studio.network.json",
+      "capabilities": ["identity", "print", "web", "briefs"]
+    }
+  ],
+  "llm": {
+    "mode": "byok",
+    "note": "This site publishes no publisher-funded router and ships no key. The visitor supplies an OpenAI-compatible router, model and key in the BYOK panel. The key stays in this browser and is sent only to the router the visitor names.",
+    "default_router": null,
+    "providers_documented": ["https://openrouter.ai/api/v1", "https://api.openai.com/v1", "https://generativelanguage.googleapis.com/v1beta/openai"]
+  },
+  "peer_policy": {
+    "allow_peer_origins": [],
+    "note": "No peer origins are pre-approved. Every third-party origin is consented to at contact time, one hop at a time."
+  },
+  "actions": [
+    {
+      "name": "portfolio_catalog",
+      "purpose": "Read the published case studies, their styles and their deliverables.",
+      "effect": "read",
+      "schema": { "type": "object", "properties": { "style": { "type": "string" } }, "additionalProperties": false }
+    },
+    {
+      "name": "rate_card",
+      "purpose": "Read the studio's published prices.",
+      "effect": "read",
+      "schema": { "type": "object", "properties": {}, "additionalProperties": false }
+    },
+    {
+      "name": "compose_brief",
+      "purpose": "Turn a described project into a structured brief the visitor can copy or send.",
+      "effect": "write",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "project": { "type": "string" },
+          "deliverables": { "type": "array", "items": { "type": "string" } },
+          "deadline": { "type": "string" },
+          "budget": { "type": "string" }
+        },
+        "required": ["project"],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "privacy": {
+    "sly_data": {
+      "allow": [],
+      "note": "Deny by default. No private field is forwarded to a peer network."
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "networks": {
+    "studio": {}
+  },
+  "note": "Publisher-owned default peer bindings. Empty: this site publishes one network and resolves no symbolic peer names. Visitor-supplied bindings are stored in this browser only and never rewrite this file."
+}
